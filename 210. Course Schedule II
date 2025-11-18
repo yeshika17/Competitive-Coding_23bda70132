@@ -1,0 +1,40 @@
+class Solution {
+public:
+stack<int>s;
+bool dfs(int i,vector<int>&vis,vector<vector<int>>&adj,vector<int>&par){
+    vis[i]= 1;
+    par[i]=1;
+    for(int it: adj[i]){
+        if(!vis[it]){
+           if(!dfs(it,vis,adj,par))return false;
+        }
+        else if(par[it]==1){
+            return false;
+           
+        }
+    }
+    s.push(i);
+    par[i]=0;
+    return true;
+}
+    vector<int>findOrder(int n, vector<vector<int>>& edges) {
+        vector<vector<int>> adj(n);
+        for(int i=0;i<edges.size();i++){
+            int u=edges[i][0],v = edges[i][1];
+            adj[v].push_back(u);
+        }
+        vector<int>vis(n,0),par(n,0);
+        for(int i=0;i<n;i++){
+            if(!vis[i]){
+                if(!dfs(i,vis,adj,par))return {};
+            }
+        }
+        vector<int>ans;
+    while(!s.empty()){
+        ans.push_back(s.top());
+        s.pop();
+    }
+        
+        return ans;
+    }
+};
