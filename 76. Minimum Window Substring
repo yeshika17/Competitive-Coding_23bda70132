@@ -1,0 +1,31 @@
+class Solution {
+public:
+    string minWindow(string s, string t) {
+        if (t.size() > s.size()) return "";
+        unordered_map<char, int> need, have;
+        for (char c : t) need[c]++;
+        int needCount = t.size();
+        int haveCount = 0;
+        int l = 0;
+        int minLen = INT_MAX, minStart = 0;
+        for (int r = 0; r < s.size(); r++) {
+            char c = s[r];
+            have[c]++;
+
+            if (have[c] <= need[c]) haveCount++;
+            while (haveCount == needCount) {
+                               if (r - l + 1 < minLen) {
+                    minLen = r - l + 1;
+                    minStart = l;
+                }
+                    char leftChar = s[l];
+                have[leftChar]--;
+                if (have[leftChar] < need[leftChar])
+                    haveCount--;
+
+                l++;
+            }
+        }
+        return (minLen == INT_MAX) ? "" : s.substr(minStart, minLen);
+    }
+};
